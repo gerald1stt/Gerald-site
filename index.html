@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerald | AI Video & Animation Creator</title>
+<meta name="description" content="Gerald creates AI videos: kids animation and nursery rhymes, 3D Pixar-style and 2D animation, AI video ads and cinematic shorts.">
+<meta name="theme-color" content="#061336">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#061336;--navy2:#0b1f52;--royal:#1e4bff;--azure:#3d8bff;--sky:#9cc9ff;--ice:#eaf2ff;--white:#fff;
+  --ink:#0a1636;--mute:#5a6b93;--line:rgba(30,75,255,.14);
+  --sh1:0 1px 2px rgba(6,19,54,.06),0 8px 24px -8px rgba(6,19,54,.18);
+  --sh2:0 2px 4px rgba(6,19,54,.08),0 30px 60px -20px rgba(6,19,54,.45),0 18px 40px -24px rgba(30,75,255,.5);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,"Plus Jakarta Sans",sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,10vw,128px) 0;position:relative}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--royal);background:var(--ice);border:1px solid var(--line);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.dark .kick{background:rgba(255,255,255,.08);color:var(--sky);border-color:rgba(156,201,255,.25)}
+.h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:14px}
+.h2 em{font-style:normal;background:linear-gradient(90deg,var(--royal),var(--azure));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .h2 em{background:linear-gradient(90deg,var(--sky),#fff);-webkit-background-clip:text;background-clip:text}
+.lead{color:var(--mute);font-size:clamp(16px,1.5vw,18px);max-width:560px;margin:0}
+.dark{background:var(--navy);color:#fff}.dark .lead{color:#b9c8ec}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn.pri{color:#fff;background:linear-gradient(180deg,#4f86ff,#1e4bff);box-shadow:0 14px 30px -10px rgba(30,75,255,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.wht{background:#fff;color:var(--royal);box-shadow:var(--sh1)}
+.btn.gho{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--azure);outline-offset:3px}
+
+/* menu */
+header.top{position:fixed;inset:0 0 auto;z-index:50;padding:14px 0;transition:padding .3s}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(6,19,54,.55);backdrop-filter:blur(16px);border:1px solid rgba(156,201,255,.18);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.logo{font:800 18px Unbounded,sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.logo b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--azure),var(--royal));font-size:15px;box-shadow:0 8px 18px -6px rgba(61,139,255,.9)}
+.menu{display:flex;gap:4px}
+.menu a{color:#c9d7f7;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:99px;transition:background .2s,color .2s}
+.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.bar .btn{min-height:44px;padding:0 20px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+@media(max-width:900px){.menu,.bar .btn{display:none}.burger{display:grid;place-items:center}}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(6,19,54,.96);backdrop-filter:blur(10px);display:none;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.drawer.open{display:flex}
+.drawer a{color:#fff;text-decoration:none;font:700 26px Unbounded,sans-serif;padding:10px 20px}
+.drawer .x{position:absolute;top:22px;right:22px}
+
+/* hero */
+.hero{background:radial-gradient(70% 60% at 75% 30%,rgba(61,139,255,.35),transparent 60%),radial-gradient(50% 50% at 10% 90%,rgba(30,75,255,.35),transparent 60%),linear-gradient(180deg,#061336,#0b1f52);color:#fff;padding:clamp(130px,15vw,170px) 0 clamp(80px,9vw,120px);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:120px;background:linear-gradient(180deg,transparent,rgba(6,19,54,0))}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(156,201,255,.25);font-size:14px;font-weight:600;color:#dbe7ff}
+.pill i{width:22px;height:22px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.2);display:inline-block}
+.hero h1{font-size:clamp(36px,5.4vw,66px);margin:22px 0 20px;font-weight:800}
+.hero h1 span{background:linear-gradient(92deg,#9cc9ff,#ffffff 45%,#6aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c2d2f5;font-size:clamp(16px,1.6vw,19px);max-width:520px;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px}
+.trust div{font-size:14px;color:#b9c8ec}.trust strong{display:block;font:700 22px Unbounded,sans-serif;color:#fff}
+.stage{position:relative;height:clamp(360px,40vw,500px);perspective:1200px}
+.fl{position:absolute;border-radius:20px;overflow:hidden;box-shadow:var(--sh2);border:1px solid rgba(255,255,255,.25);background:#0b1f52;animation:float 7s ease-in-out infinite}
+.fl img{width:100%;height:100%;object-fit:cover}
+.f1{width:68%;aspect-ratio:16/9;left:4%;top:6%;transform:rotateY(-14deg) rotateX(6deg);z-index:2}
+.f2{width:54%;aspect-ratio:16/9;right:0;top:40%;transform:rotateY(-10deg) rotateX(4deg);z-index:3;animation-delay:-2.5s}
+.f3{width:46%;aspect-ratio:16/9;left:0;bottom:0;transform:rotateY(-8deg);z-index:1;animation-delay:-4.5s;opacity:.92}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.chip{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:var(--sh2);animation:float 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ice);color:var(--royal)}
+.c1{right:4%;top:0;animation-delay:-1s}.c2{left:30%;bottom:-4%;animation-delay:-3s}
+@media(max-width:600px){.c2{display:none}}
+
+/* services */
+.svc{background:linear-gradient(180deg,var(--ice),#fff)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.s{position:relative;padding:30px 28px 28px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);transition:transform .35s,box-shadow .35s}
+.s:hover{transform:translateY(-8px);box-shadow:var(--sh2)}
+.s .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:20px;box-shadow:0 14px 26px -10px rgba(30,75,255,.7)}
+.s:nth-child(6n+1) .ic{background:linear-gradient(135deg,#6aa8ff,#1e4bff)}
+.s:nth-child(6n+2) .ic{background:linear-gradient(135deg,#3d8bff,#0b1f52)}
+.s:nth-child(6n+3) .ic{background:linear-gradient(135deg,#9cc9ff,#3d8bff)}
+.s:nth-child(6n+4) .ic{background:linear-gradient(135deg,#1e4bff,#061336)}
+.s:nth-child(6n+5) .ic{background:linear-gradient(135deg,#5aa0ff,#2a5cff)}
+.s:nth-child(6n+6) .ic{background:linear-gradient(135deg,#7fb6ff,#1e3fbf)}
+.s h3{font-size:19px;margin-bottom:10px}
+.s p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.s ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.s li{font-size:13px;font-weight:600;color:var(--royal);background:var(--ice);padding:4px 10px;border-radius:99px}
+
+/* work */
+.work{background:linear-gradient(180deg,#061336,#0b1f52 60%,#061336);color:#fff;overflow:hidden}
+.work::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;background:radial-gradient(closest-side,rgba(61,139,255,.35),transparent);pointer-events:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:34px 0 30px;scrollbar-width:none}
+.tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(156,201,255,.25);background:rgba(255,255,255,.05);color:#c9d7f7;font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:all .25s}
+.tab:hover{color:#fff;border-color:rgba(156,201,255,.5)}
+.tab[aria-pressed=true]{background:#fff;color:var(--royal);border-color:#fff;box-shadow:0 10px 24px -10px rgba(156,201,255,.8)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;perspective:1400px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{position:relative;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);animation:rise .6s both}
+.card:hover{transform:translateY(-10px) rotateX(4deg)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b1f52;box-shadow:0 26px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(156,201,255,.18)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,19,54,.55))}
+.play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--royal);z-index:2;opacity:0;scale:.8;transition:all .3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card:hover .play,.card:focus-visible .play{opacity:1;scale:1}
+.dur{position:absolute;right:10px;bottom:10px;z-index:2;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(6,19,54,.75);color:#fff}
+.meta{padding:14px 4px 0}
+.meta small{color:var(--sky);font-weight:700;font-size:13px}
+.meta h3{font:700 16px "Plus Jakarta Sans",sans-serif;letter-spacing:0;margin-top:2px}
+.more{display:flex;justify-content:center;margin-top:44px}
+
+/* about */
+.agrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}}
+.photo{position:relative;max-width:440px;margin:0 auto;width:100%}
+.photo .frame{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,#9cc9ff,#1e4bff);box-shadow:var(--sh2);transform:rotate(-3deg)}
+.photo .frame img{width:100%;height:100%;object-fit:cover}
+.photo::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:36px;background:linear-gradient(135deg,var(--royal),var(--azure));transform:rotate(4deg);opacity:.9}
+.photo .chip{animation-duration:6.5s}
+.p1{left:-18px;bottom:30px}
+@media(max-width:600px){.photo{width:calc(100% - 44px)}}.p2{right:-14px;top:24px;animation-delay:-2s}
+.about p{color:var(--mute);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:26px 0 30px}
+.facts div{padding:16px;border-radius:16px;background:var(--ice);border:1px solid var(--line)}
+.facts strong{display:block;font:700 15px Unbounded,sans-serif;color:var(--ink)}
+.facts span{font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--navy2)}
+
+/* reviews */
+.rev{background:linear-gradient(180deg,#fff,var(--ice))}
+.rgrid{columns:3 300px;column-gap:22px;margin-top:44px}
+.r{break-inside:avoid;margin:0 0 22px;padding:26px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);transition:transform .3s,box-shadow .3s}
+.r:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:var(--sh2)}
+.r:nth-child(3n+2){background:linear-gradient(160deg,#1e4bff,#0b1f52);color:#fff;border-color:transparent}
+.r:nth-child(3n+2) .job{color:var(--sky)}
+.stars{color:#ffb400;letter-spacing:2px;font-size:17px;margin-bottom:10px}
+.r blockquote{margin:0 0 16px;font-size:16px;white-space:pre-line}
+.job{font-size:13px;font-weight:700;color:var(--royal)}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:10px}
+.score div{font-size:14px;color:var(--mute)}.score strong{font:800 30px Unbounded,sans-serif;color:var(--royal);display:block}
+
+/* contact */
+.contact{position:relative;border-radius:36px;padding:clamp(48px,7vw,84px) clamp(24px,5vw,70px);background:radial-gradient(80% 120% at 85% 0%,#4f86ff,transparent 60%),linear-gradient(135deg,#1e4bff,#0b1f52 70%);color:#fff;overflow:hidden;box-shadow:var(--sh2);display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact .h2{color:#fff}
+.contact p{color:#d6e3ff;margin:0}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);text-decoration:none;color:#fff;transition:background .2s,transform .2s}
+.way:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+.way .ic{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--royal);display:grid;place-items:center;flex:none}
+.way small{display:block;color:#c9dbff;font-size:13px}.way b{font-size:16px;white-space:nowrap}
+footer{padding:44px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .logo{color:var(--ink)}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}footer nav a{text-decoration:none}footer nav a:hover{color:var(--royal)}
+
+/* player */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:rgba(3,8,26,.92);backdrop-filter:blur(10px)}
+.pv{position:absolute;inset:0;display:grid;place-items:center;padding:72px 16px 20px}
+.pv>div{width:100%;display:flex;flex-direction:column;align-items:center}
+.vf{position:relative;width:min(1100px,100%,calc((100vh - 170px)*var(--ar)));aspect-ratio:var(--ar);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 120px -30px rgba(61,139,255,.6)}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cap{margin-top:16px;text-align:center}.cap small{color:var(--sky);font-weight:700}.cap h3{font-size:18px;margin-top:4px}
+.x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer}
+.x:hover{background:var(--royal)}
+.reveal{opacity:0;translate:0 30px;transition:opacity .8s,translate .8s}
+.reveal.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="logo" href="#home"><b>G</b>GERALD</a>
+  <nav class="menu" aria-label="Main menu">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn pri" href="#contact">Let's talk</a>
+  <button class="burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div></header>
+<div class="drawer" id="drawer">
+  <button class="x" id="dclose" aria-label="Close menu">×</button>
+  <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="home"><div class="wrap hgrid">
+  <div>
+    <span class="pill"><i></i>Top Rated on Upwork · 100% Job Success</span>
+    <h1>AI videos &amp; animation that <span>bring stories to life.</span></h1>
+    <p>I'm Gerald, an AI video creator and animator. I make kids' cartoons and nursery rhymes, Pixar-style 3D and 2D animation, scroll-stopping video ads and cinematic shorts.</p>
+    <div class="cta">
+      <a class="btn wht" href="#work"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch my work</a>
+      <a class="btn gho" href="#contact">Hire me</a>
+    </div>
+    <div class="trust">
+      <div><strong>100%</strong>Job success</div>
+      <div><strong>20+</strong>Jobs completed</div>
+      <div><strong>5.0 ★</strong>Client rating</div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="chip c1"><span class="ic">★</span><span>Top Rated<small>on Upwork</small></span></div>
+    <div class="chip c2"><span class="ic">▶</span><span>Script to final cut<small>All in one place</small></span></div>
+  </div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+  <div class="shead reveal">
+    <div><span class="kick">Services</span><h2 class="h2">The types of AI video <em>I can make for you</em></h2></div>
+    <p class="lead">One creator for the whole job: script, characters, animation, voice, music and editing.</p>
+  </div>
+  <div class="sgrid" id="svc"></div>
+</div></section>
+
+<section class="band work dark" id="work"><div class="wrap">
+  <div class="shead reveal" style="margin-bottom:0">
+    <div><span class="kick">Portfolio</span><h2 class="h2">Selected <em>work</em></h2></div>
+    <p class="lead">Pick a style and press play. Every video was made with AI and finished by hand.</p>
+  </div>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Filter videos by style"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn wht" id="more"></button></div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap agrid">
+  <div class="photo reveal">
+    <div class="frame"><img src="https://lh3.googleusercontent.com/d/1IYm0_FqxmvVLm4cQpod0W0Kna2tZC2QM=w900" alt="Gerald, AI video creator"></div>
+    <div class="chip p1"><span class="ic">✓</span><span>ID verified<small>Upwork</small></span></div>
+    <div class="chip p2"><span class="ic">▶</span><span>2D · 3D · AI<small>Animator</small></span></div>
+  </div>
+  <div class="reveal">
+    <span class="kick">About me</span>
+    <h2 class="h2">Hi, I'm Gerald. <em>I turn ideas into animated stories.</em></h2>
+    <p>I'm an AI video creator and animator based in Akure, Nigeria, working with clients worldwide. I specialise in children's animation, nursery rhymes and Pixar-style 3D characters, and I also make 2D explainers, product ads and cinematic short films.</p>
+    <p>I handle the full production myself, from story and script to character design, storyboard, AI image and video generation, voiceover and lip-sync, music and the final edit. I focus on consistent characters, smooth movement and good pacing, so your video feels like one connected story, not a pile of random clips.</p>
+    <div class="facts">
+      <div><strong>Top Rated</strong><span>100% job success</span></div>
+      <div><strong>English · French</strong><span>Languages</span></div>
+      <div><strong>0–4 hrs</strong><span>Average response</span></div>
+    </div>
+    <div class="tools"><span>Kling AI</span><span>Runway</span><span>Midjourney</span><span>Premiere Pro</span><span>AI voice &amp; lip-sync</span></div>
+  </div>
+</div></section>
+
+<section class="band rev" id="reviews"><div class="wrap">
+  <div class="shead reveal" style="margin-bottom:0">
+    <div><span class="kick">Reviews</span><h2 class="h2">What clients say <em>on Upwork</em></h2></div>
+    <div class="score"><div><strong>5.0</strong>Average rating</div><div><strong>100%</strong>Job success</div></div>
+  </div>
+  <div class="rgrid" id="rev"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="contact reveal" id="contact">
+    <div>
+      <span class="kick" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">Contact</span>
+      <h2 class="h2">Have a video in mind? Let's make it.</h2>
+      <p>Tell me your idea, the style you like and when you need it. I'll reply with how I'd make it, the timeline and the price.</p>
+    </div>
+    <div class="ways">
+      <a class="way" href="tel:+2349153270157"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Call me</small><b>+234 915 327 0157</b></span></a>
+      <a class="way" href="https://wa.me/2349153270157" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp</small><b>+234 915 327 0157</b></span></a>
+      <a class="way" href="https://www.upwork.com/freelancers/~0194b4d2d219954497" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span><small>Hire me on</small><b>Upwork</b></span></a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#home"><b style="color:#fff">G</b>GERALD</a>
+  <nav aria-label="Footer menu"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <span>© 2026 Gerald · AI video creator</span>
+</div></footer>
+
+<dialog id="dlg" aria-label="Video player">
+  <div class="pv" id="pv"><div><div class="vf" id="vf"></div><div class="cap"><small id="pcat"></small><h3 id="ptitle"></h3></div></div></div>
+  <button class="x" id="x" aria-label="Close video">×</button>
+</dialog>
+
+<script>
+{
+const CATS={kids:'Kids Animation','3d':'3D Animation','2d':'2D Animation',ads:'Video Ads',cine:'Cinematic'};
+const V=[{"id": "16Er4kN-aH-Ga5OeTIF9WtQYqh7SBb7KO", "p": "1mNyl_p_thDFZZ2CY-kqR0zJZTL1xJkwv", "t": "You Play", "c": "kids", "v": false, "d": "2:32", "l": "A sing-along jingle about sharing and playing together, with cute toddlers and a bunny friend."}, {"id": "1F_B8Qx6Lcy_s5wopN8mekzHjGqIqi5cl", "p": "1X-ZFBz8Z2Zw577gUu22bTBQsfqP_pJrY", "t": "O Yum Fruit Song", "c": "kids", "v": false, "d": "2:27", "l": "A bright stage musical where kids dance with giant fruit under a rainbow."}, {"id": "1WY71I5doDfO5JMFKTk38Idoi4W9wJvRn", "p": "1jhOvGGfQ8k2gmng5sBToKieKtCrHOMRe", "t": "Beach Day Intro", "c": "kids", "v": false, "d": "0:15", "l": "Two little friends and their dog say hello by the pool on a sunny day."}, {"id": "1gZR_DDqPv2UQWcyFo3ZEKhirSdyrpX6I", "p": "17Pa9s4flRes7Qn2XK3UsnN5UvnaO3D7q", "t": "Classroom Friends (Arabic)", "c": "kids", "v": false, "d": "1:37", "l": "An Arabic-language kids episode set in a colourful classroom full of characters."}, {"id": "1kFxKVMjMPPcwfKZ1Br58pJKKGlSEZmRv", "p": "1CAxP4TQ0h6PLpoGuC-k08YSTKPTXpj13", "t": "The Glowing Crystal", "c": "3d", "v": false, "d": "0:27", "l": "A fantasy love story in a starlit forest, told in a rich animated-film style."}, {"id": "1T4Cszob462hvkJu0ytnCNGW9BpczXSDC", "p": "1oIGZpRUx6uk70c9FT8UxkVGJWbEmgr6q", "t": "Riverside Adventure", "c": "3d", "v": false, "d": "0:29", "l": "Plush little characters set off on a walk along a sunny Highland river."}, {"id": "1Ae-xHAV1oFgguHOq57xF64Oxvx_Ew53Q", "p": "1cDr-fN5G32mPvqTS8Q-2n_nXv2nlI3Ls", "t": "Fitness Motion Spot", "c": "3d", "v": false, "d": "0:26", "l": "A sleek 3D figure lifts, flexes and glows against a dark studio backdrop."}, {"id": "1Ep11S0hP6DUsaPEdN1QX4lxSrPkmsxv2", "p": "1j5auPxECVPaB3zOr_JPiITliv895D3Iq", "t": "Marco and Jay", "c": "3d", "v": true, "d": "0:28", "l": "A short character comedy skit set inside a shop, made for social media."}, {"id": "1o0Z_gewSqw4_hdMgv660Zj_GRi9qE4td", "p": "1jZnC8JYApAfiN6HOORnsC5mLrRum0sex", "t": "Pompeii: A Day at the Market", "c": "2d", "v": false, "d": "5:52", "l": "An illustrated history lesson on everyday life and money in ancient Pompeii."}, {"id": "1eRBDkCeFYD-crhIGCIwm0AmmKKehDoOe", "p": "1StZPoq3_Mk2oAw7vmvGF8Wwa2Dn6Ejgy", "t": "Stickman History Explainer", "c": "2d", "v": false, "d": "1:11", "l": "A friendly cartoon host explains medieval knights in a clean 2D style."}, {"id": "1FKnaQz_6mZF5g4riRrzTKff7UmIFTeFr", "p": "1FjGJY59AmKT5pdcu2IZ0sFQqMl16CuIb", "t": "Gratitude", "c": "2d", "v": false, "d": "1:51", "l": "Fun cartoon characters learn a lesson about being thankful."}, {"id": "1-gxym3bYTpDcxKo1z5d6eUKkCXogU3Vn", "p": "1LICktRF5mGps8Uvzlr0VZ6bJt-leNYM4", "t": "Navigation App Explainer (Arabic)", "c": "2d", "v": true, "d": "2:33", "l": "A vertical Arabic explainer showing how a navigation app guides drivers."}, {"id": "1b9B5F3gAExrvfE3M5LJSzT_Kc_DG3nzK", "p": "1tLkU6FeF5-WPByTRZtNA6kEDqY8mYfjC", "t": "SnapHouss Drone Promo", "c": "2d", "v": true, "d": "0:57", "l": "An animated promo for a real estate drone photography service."}, {"id": "1Jr92mM2QhAdmFBZjYvpmUm0E6dKPx3w9", "p": "15cnlHMMAipdsjMBZtFlYdo-DTc6UYiLB", "t": "Wealthy Salon Commercial", "c": "ads", "v": false, "d": "0:49", "l": "A polished salon ad covering hair, nails and skin with before-and-after shots."}, {"id": "1qo2GoxTB7_tnLvZimRl7C4XuHrKjzuxh", "p": "1L-GkGNwnT4r-gDHoBw46Vig2KParPayQ", "t": "J&Y Ladies Beauty Salon", "c": "ads", "v": true, "d": "0:35", "l": "A vertical reel showing hair transformations for a ladies beauty salon."}, {"id": "1WhT4-0NXFrS_OFQdZ-4dZcsY8_kc_9Fo", "p": "1ufJtz962Bn4AbxKUArmTwaPkEt-iBjTB", "t": "Christmas Cake Ad", "c": "ads", "v": true, "d": "0:20", "l": "A festive vertical ad for a red velvet Christmas cake."}, {"id": "18vYH_zJoz-sOZKFbjtHit57CvpNjPChf", "p": "1eiRDrk-UxsAGWQskZ66PIhVdWbJfZEso", "t": "Website Launch Promo", "c": "ads", "v": false, "d": "0:38", "l": "A sleek promo introducing an online store, from laptop to city skyline."}, {"id": "1T5duIoKt_ufOMvlJwb-T786Jc6ULpN1A", "p": "19b4mLn4XT7QrY5rksLlqcuusIBtLTvS_", "t": "Review Automation App Ad", "c": "ads", "v": true, "d": "0:33", "l": "A vertical ad showing how a café gets more reviews with a simple text."}, {"id": "1htrMdwyB9WCKAqZm1nH0bJo1RGXx-ecm", "p": "1ypgIEeY85g7qsYwq9gqcG1dvQm5Qlwpv", "t": "Home Comfort HVAC Ad", "c": "ads", "v": true, "d": "0:47", "l": "A realistic story ad for a heating and cooling company."}, {"id": "1fPweWH85NFbJnFYlqeURn6kEfNIXJLnm", "p": "1DADtXaGxMMofT76b0InrJtT4HP2n4XLA", "t": "The Inventor", "c": "cine", "v": false, "d": "0:42", "l": "A moody, film-look short about a 19th-century inventor at work."}, {"id": "1kxIDgEEQGNRMCC_uTbIL4_JvBbdYEKiw", "p": "12lvt4qc5tKYnh3kkMH99NLkIpv1xnic2", "t": "Scripture Lyric Video", "c": "cine", "v": false, "d": "2:38", "l": "A calm faith lyric video with words set over a peaceful garden scene."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+(w||900);
+const $=id=>document.getElementById(id);
+
+// hero floating thumbnails
+const pick=['kids','3d','ads'].map(c=>V.find(v=>v.c===c));
+$('stage').insertAdjacentHTML('afterbegin',pick.map((v,i)=>`<div class="fl f${i+1}"><img src="${img(v.p,1000)}" alt=""></div>`).join(''));
+
+// services
+const ICON={kids:'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z','3d':'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10','2d':'M4 4h16v12H4zM8 20h8M12 16v4',ads:'M3 11l15-6v14L3 13zM8 13v6',cine:'M3 6h18v13H3zM3 10h18M8 6l2 4M14 6l2 4',clay:'M12 3c4 0 7 3 7 7s-3 11-7 11-7-7-7-11 3-7 7-7zM9 10h.01M15 10h.01M9.5 14c1.5 1 3.5 1 5 0'};
+const SV=[
+ ['kids','Kids animation & nursery rhymes','Colourful nursery rhymes, sing-along songs, bedtime and moral stories that children love to rewatch.',['Nursery rhymes','Kids songs','Learning videos']],
+ ['3d','3D Pixar-style animation','Expressive 3D characters, rich worlds and cinematic lighting with consistent characters in every scene.',['Character design','Lip-sync','Series & episodes']],
+ ['2d','2D animation & explainers','Clean illustrated stories and explainers for products, lessons, history and brand stories.',['Explainers','Comic style','Education']],
+ ['ads','AI video ads & promos','Short, scroll-stopping ads for salons, food brands, apps and local businesses, sized for every platform.',['Social ads','Product promos','Reels & Shorts']],
+ ['cine','Cinematic short films','Film-look storytelling for short films, faith and lyric videos, and special occasions.',['Short films','Lyric videos','Event films']],
+ ['clay','AI claymation','Charming stop-motion style clay animation, made with AI for a handmade, playful look.',['Stop-motion look','Kids content','Brand stories']]];
+$('svc').innerHTML=SV.map(s=>`<article class="s reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${ICON[s[0]]}"/></svg></div><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+
+// work gallery: 4 at a time, See more for the rest
+const order=['all','kids','3d','2d','ads','cine'];
+const featured=['kids','3d','2d','ads'].map(c=>V.find(v=>v.c===c));
+let cur='all',open=false;
+function draw(){
+  $('tabs').innerHTML=order.map(k=>`<button class="tab" data-k="${k}" aria-pressed="${k===cur}">${k==='all'?'All styles':CATS[k]}</button>`).join('');
+  let list=cur==='all'?(open?[...featured,...V.filter(v=>!featured.includes(v))]:featured):V.filter(v=>v.c===cur);
+  const total=cur==='all'?V.length:list.length;
+  const shown=open?list:list.slice(0,4);
+  $('grid').innerHTML=shown.map((v,i)=>`<button class="card" data-i="${V.indexOf(v)}" style="animation-delay:${(i%8)*60}ms" aria-label="Play ${esc(v.t)}">
+    <div class="thumb"><img src="${img(v.p)}" alt="" loading="lazy"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="dur">${v.d}</span></div>
+    <div class="meta"><small>${CATS[v.c]}</small><h3>${esc(v.t)}</h3></div></button>`).join('');
+  const m=$('more');
+  if(total<=4){m.style.display='none'}else{m.style.display='';m.textContent=open?'Show less':`See more (${total-4} more videos)`}
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;open=false;draw()}});
+$('more').addEventListener('click',()=>{open=!open;draw();if(!open)$('work').scrollIntoView()});
+
+// player
+const dlg=$('dlg'),vf=$('vf');
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const v=V[+c.dataset.i];
+  vf.style.setProperty('--ar',v.v?'9/16':'16/9');
+  vf.innerHTML=`<iframe src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(v.t)}"></iframe>`;
+  $('ptitle').textContent=v.t;$('pcat').textContent=CATS[v.c];dlg.showModal()});
+dlg.addEventListener('close',()=>{vf.innerHTML=''});
+$('x').addEventListener('click',()=>dlg.close());
+$('pv').addEventListener('click',e=>{if(e.target.id==='pv')dlg.close()});
+
+// reviews (from Upwork)
+const R=[
+ ['Gerald is a very talented creative and delivered the work very quickly and with a very high quality. I am planning to work on many projects together in future','Animator for Short Film'],
+ ['Gerald is very easy to work with and pushes to give the best product possible! He has skills! Definitely would recommend him for AI cartoon animated work!','2D proof of concept video'],
+ ['My experience has been positive and commendable.\nGerald continues to show consistency in his attention to detail and professionalism; he always exceeds agreed goals.\n\nThank you, Gerald!',"Children's Bible animation"],
+ ['Gerald did an amazing job bringing our children\'s story to life. His understanding of 3D animation and ability to create appealing, expressive characters really stood out.','3D Pixar-style animation for a kids story'],
+ ['Gerald has, again, exceeded expectation. He remains a reliable professional, I have no reservation in recommending Gerald.','AI video editing'],
+ ['Gerald exceeded expectations in his delivery on this job. His ability to be proactive is commendable, and is seen in his delivery of excellence. Gerald will go places.','Video editing, 30-minute video']];
+$('rev').innerHTML=R.map(r=>`<figure class="r reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${esc(r[0])}”</blockquote><figcaption class="job">${esc(r[1])}</figcaption></figure>`).join('');
+
+// menu
+const dr=$('drawer');
+$('burger').addEventListener('click',()=>dr.classList.add('open'));
+$('dclose').addEventListener('click',()=>dr.classList.remove('open'));
+dr.addEventListener('click',e=>{if(e.target.tagName==='A')dr.classList.remove('open')});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+draw();
+}
+</script>
+</body>
+</html>
